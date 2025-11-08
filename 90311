@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AfriChain Nexus - Pan-African Resource Intelligence Platform</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --africa-green: #008751;
+            --africa-gold: #FFD700;
+            --africa-red: #DC143C;
+            --africa-blue: #0066B3;
+            --dark-bg: #0f1f2f;
+            --card-bg: rgba(255, 255, 255, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--dark-bg) 0%, #1a3a5f 100%);
+            color: white;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        .platform-header {
+            background: linear-gradient(135deg, var(--africa-green), var(--africa-blue));
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .platform-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path fill="white" d="M50 0 L60 30 L90 30 L65 50 L75 80 L50 60 L25 80 L35 50 L10 30 L40 30 Z"/></svg>');
+            background-size: 200px;
+        }
+        
+        .platform-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .platform-header p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 25px;
+        }
+        
+        .benefit-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .benefit-badge {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        /* Metrics Grid */
+        .impact-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .metric-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid var(--africa-gold);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .metric-card h3 {
+            color: var(--africa-gold);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .metric-value {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 15px 0;
+            background: linear-gradient(135deg, var(--africa-gold), #ffed4e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Module Grid */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .platform-module {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .platform-module:hover {
+            transform: translateY(-5px);
+        }
+        
+        .module-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--africa-green);
+        }
+        
+        .module-header h3 {
+            font-size: 1.5rem;
+            margin-left: 15px;
+        }
+        
+        .module-icon {
+            font-size: 2rem;
+        }
+        
+        .module-content {
+            margin-bottom: 25px;
+        }
+        
+        .module-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--africa-gold);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Buttons */
+        .btn {
+            background: linear-gradient(135deg, var(--africa-green), var(--africa-blue));
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, var(--africa-gold), #ffed4e);
+            color: #333;
+        }
+        
+        /* Forms */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(0,0,0,0.2);
+            color: white;
+            font-size: 1rem;
+        }
+        
+        /* Results & Status */
+        .result-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid var(--africa-green);
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-live {
+            background: #27ae60;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        /* Charts */
+        .chart-container {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .chart-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--africa-gold);
+            font-size: 1.4rem;
+        }
+        
+        /* Footer */
+        .platform-footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .platform-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .metric-value {
+                font-size: 2.5rem;
+            }
+            
+            .module-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Platform Header -->
+        <header class="platform-header">
+            <h1>🌍 AfriChain Nexus</h1>
+            <p>Transforming African Resources into Sustainable Prosperity</p>
+            <div class="benefit-badges">
+                <span class="benefit-badge">Blockchain Transparency</span>
+                <span class="benefit-badge">AI Optimization</span>
+                <span class="benefit-badge">Community Benefits</span>
+                <span class="benefit-badge">Skills Development</span>
+                <span class="benefit-badge">Environmental Protection</span>
+            </div>
+        </header>
+        
+        <!-- Impact Metrics -->
+        <section class="impact-metrics">
+            <div class="metric-card">
+                <h3>💰 Community Benefits Distributed</h3>
+                <div class="metric-value" id="benefits-distributed">$2.4M</div>
+                <p>Direct to African communities</p>
+            </div>
+            <div class="metric-card">
+                <h3>🎓 Skills Development</h3>
+                <div class="metric-value" id="skills-trained">8,542</div>
+                <p>African youth trained in 2024</p>
+            </div>
+            <div class="metric-card">
+                <h3>🌱 Environmental Projects</h3>
+                <div class="metric-value" id="environmental-projects">127</div>
+                <p>Sustainability initiatives funded</p>
+            </div>
+            <div class="metric-card">
+                <h3>📈 Economic Impact</h3>
+                <div class="metric-value" id="economic-impact">$48.7M</div>
+                <p>Generated for African economies</p>
+            </div>
+        </section>
+        
+        <!-- Charts Section -->
+        <section class="chart-container">
+            <h2 class="chart-title">African Resource Impact Dashboard</h2>
+            <canvas id="impactChart" width="400" height="200"></canvas>
+        </section>
+        
+        <!-- Platform Modules -->
+        <section class="module-grid">
+            <!-- Resource Blockchain Module -->
+            <div class="platform-module">
+                <div class="module-header">
+                    <div class="module-icon">🔗</div>
+                    <h3>Resource Blockchain</h3>
+                </div>
+                <div class="module-content">
+                    <p>Transparent tracking of African resources from source to global markets with automatic community revenue sharing.</p>
+                    <div class="module-stats">
+                        <div class="stat">
+                            <div class="stat-value">642</div>
+                            <div class="stat-label">Resources Tracked</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">100%</div>
+                            <div class="stat-label">Transparency</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn" onclick="registerResource()">Register African Resource</button>
+                <div id="resource-status" class="result-card" style="display: none;">
+                    <h4>Resource Registered Successfully!</h4>
+                    <p>Resource ID: <span id="resource-id"></span></p>
+                    <p>Community Fund Created: <span id="community-fund"></span></p>
+                    <p>Blockchain Transaction: <span id="blockchain-tx"></span></p>
+                </div>
+            </div>
+            
+            <!-- AI Ecosystem Optimizer -->
+            <div class="platform-module">
+                <div class="module-header">
+                    <div class="module-icon">🤖</div>
+                    <h3>AI Ecosystem Optimizer</h3>
+                </div>
+                <div class="module-content">
+                    <p>Intelligent resource development planning for maximum African benefit and sustainability.</p>
+                    <div class="module-stats">
+                        <div class="stat">
+                            <div class="stat-value">15%</div>
+                            <div class="stat-label">Revenue Share</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">94%</div>
+                            <div class="stat-label">AI Accuracy</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn" onclick="optimizePlan()">Optimize Resource Plan</button>
+                <div id="optimization-result" class="result-card" style="display: none;">
+                    <h4>AI Optimization Complete</h4>
+                    <p>Community Revenue Share: <strong>15%</strong></p>
+                    <p>Sustainability Investment: <strong>12%</strong></p>
+                    <p>Local Procurement: <strong>68%</strong></p>
+                    <p>AI Confidence: <strong>92%</strong></p>
+                </div>
+            </div>
+            
+            <!-- Skills Accelerator -->
+            <div class="platform-module">
+                <div class="module-header">
+                    <div class="module-icon">🎓</div>
+                    <h3>Skills Accelerator</h3>
+                </div>
+                <div class="module-content">
+                    <p>Matching African talent with opportunities in resource sectors through AI-powered career pathways.</p>
+                    <div class="module-stats">
+                        <div class="stat">
+                            <div class="stat-value">78%</div>
+                            <div class="stat-label">Employment Rate</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">2.3x</div>
+                            <div class="stat-label">Income Growth</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn" onclick="findSkillsPath()">Find Skills Pathway</button>
+                <div id="skills-pathway" class="result-card" style="display: none;">
+                    <h4>Skills Pathway Created</h4>
+                    <p>Recommended Training: <strong>Renewable Energy Technician</strong></p>
+                    <p>Duration: <strong>6 months</strong></p>
+                    <p>Potential Salary: <strong>$24,000/year</strong></p>
+                    <p>Local Opportunities: <strong>12 positions</strong></p>
+                </div>
+            </div>
+            
+            <!-- Environmental Guardian -->
+            <div class="platform-module">
+                <div class="module-header">
+                    <div class="module-icon">🌍</div>
+                    <h3>Environmental Guardian</h3>
+                </div>
+                <div class="module-content">
+                    <p>Real-time environmental monitoring and protection with AI-driven sustainability compliance.</p>
+                    <div class="module-stats">
+                        <div class="stat">
+                            <div class="stat-value">87%</div>
+                            <div class="stat-label">Compliance</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">24/7</div>
+                            <div class="stat-label">Monitoring</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn" onclick="monitorEnvironment()">Start Environmental Monitoring</button>
+                <div id="environment-status" class="result-card" style="display: none;">
+                    <h4>Environmental Monitoring Active <span class="status-indicator status-live"></span></h4>
+                    <p>Air Quality: <strong>Good</strong></p>
+                    <p>Water Security: <strong>Stable</strong></p>
+                    <p>Biodiversity Impact: <strong>Low</strong></p>
+                    <p>Sustainability Score: <strong>88/100</strong></p>
+                </div>
+            </div>
+            
+            <!-- Pan-African Marketplace -->
+            <div class="platform-module">
+                <div class="module-header">
+                    <div class="module-icon">🛒</div>
+                    <h3>Pan-African Marketplace</h3>
+                </div>
+                <div class="module-content">
+                    <p>Direct connection between African producers and global markets with blockchain-verified authenticity.</p>
+                    <div class="module-stats">
+                        <div class="stat">
+                            <div class="stat-value">$18.2M</div>
+                            <div class="stat-label">Transactions</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">342</div>
+                            <div class="stat-label">Verified Producers</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-gold" onclick="listProduct()">List African Product</button>
+                <div id="marketplace-status" class="result-card" style="display: none;">
+                    <h4>Product Listed Successfully!</h4>
+                    <p>Product: <strong>Zambian Copper Artifacts</strong></p>
+                    <p>Marketplace URL: <strong>africhain.market/listing/ZA-CU-001</strong></p>
+                    <p>Verification Badge: <strong>Authentic African Product</strong></p>
+                    <p>Estimated Reach: <strong>15,000+ buyers</strong></p>
+                </div>
+            </div>
+            
+            <!-- Community Trust Fund -->
+            <div class="platform-module">
+                <div class="module-header">
+                    <div class="module-icon">🏦</div>
+                    <h3>Community Trust Fund</h3>
+                </div>
+                <div class="module-content">
+                    <p>Automatic 15% revenue sharing with transparent governance and community-led decision making.</p>
+                    <div class="module-stats">
+                        <div class="stat">
+                            <div class="stat-value">42</div>
+                            <div class="stat-label">Active Funds</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">100%</div>
+                            <div class="stat-label">Transparent</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn" onclick="viewCommunityFund()">View Community Fund</button>
+                <div id="fund-status" class="result-card" style="display: none;">
+                    <h4>Copperbelt Community Fund</h4>
+                    <p>Current Balance: <strong>$247,850</strong></p>
+                    <p>Revenue Share: <strong>15%</strong></p>
+                    <p>Funded Projects: <strong>8</strong></p>
+                    <p>Next Disbursement: <strong>June 15, 2024</strong></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Real-time Updates -->
+        <section class="chart-container">
+            <h2 class="chart-title">Live African Resource Transactions</h2>
+            <div id="live-transactions">
+                <div class="transaction-item">
+                    <span class="status-indicator status-live"></span>
+                    <strong>Copper from Zambia</strong> registered on blockchain • $2.4M value • 15% to community fund
+                </div>
+                <div class="transaction-item">
+                    <span class="status-indicator status-live"></span>
+                    <strong>12 youth</strong> matched with mining technology training • 94% employment forecast
+                </div>
+                <div class="transaction-item">
+                    <span class="status-indicator status-live"></span>
+                    <strong>Environmental monitoring</strong> activated at Lumwana Mine • All parameters optimal
+                </div>
+            </div>
+        </section>
+        
+        <!-- Platform Footer -->
+        <footer class="platform-footer">
+            <p>🌍 <strong>AfriChain Nexus</strong> - Building Africa's Sustainable Resource Future</p>
+            <p>Powered by LintechZm • Transforming African Resources into Shared Prosperity</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize Charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Impact Chart
+            const ctx = document.getElementById('impactChart').getContext('2d');
+            const impactChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Community Benefits', 'Skills Training', 'Environmental Projects', 'Economic Impact', 'Marketplace Sales'],
+                    datasets: [{
+                        label: 'Impact Metrics (Millions $)',
+                        data: [2.4, 8.5, 5.2, 48.7, 18.2],
+                        backgroundColor: [
+                            'rgba(0, 135, 81, 0.7)',
+                            'rgba(255, 215, 0, 0.7)',
+                            'rgba(220, 20, 60, 0.7)',
+                            'rgba(0, 102, 179, 0.7)',
+                            'rgba(106, 90, 205, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgb(0, 135, 81)',
+                            'rgb(255, 215, 0)',
+                            'rgb(220, 20, 60)',
+                            'rgb(0, 102, 179)',
+                            'rgb(106, 90, 205)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: 'white'
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                color: 'white'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: 'white'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Simulate live metric updates
+            setInterval(() => {
+                // Update metrics with slight random variations
+                const benefits = document.getElementById('benefits-distributed');
+                const skills = document.getElementById('skills-trained');
+                const projects = document.getElementById('environmental-projects');
+                const economic = document.getElementById('economic-impact');
+                
+                // Parse current values and add small increments
+                let benefitsValue = parseFloat(benefits.textContent.replace('$', '').replace('M', ''));
+                let skillsValue = parseInt(skills.textContent.replace(',', ''));
+                let projectsValue = parseInt(projects.textContent);
+                let economicValue = parseFloat(economic.textContent.replace('$', '').replace('M', ''));
+                
+                // Add small random increments to simulate growth
+                benefits.textContent = '$' + (benefitsValue + (Math.random() * 0.1)).toFixed(1) + 'M';
+                skills.textContent = (skillsValue + Math.floor(Math.random() * 3)).toLocaleString();
+                projects.textContent = projectsValue + Math.floor(Math.random() * 1);
+                economic.textContent = '$' + (economicValue + (Math.random() * 0.2)).toFixed(1) + 'M';
+            }, 5000);
+        });
+        
+        // Platform Functions
+        function registerResource() {
+            document.getElementById('resource-status').style.display = 'block';
+            document.getElementById('resource-id').textContent = 'AF-ZM-CU-' + Math.floor(Math.random() * 10000);
+            document.getElementById('community-fund').textContent = 'Copperbelt Community Fund #' + Math.floor(Math.random() * 100);
+            document.getElementById('blockchain-tx').textContent = '0x' + Math.random().toString(16).substr(2, 16);
+            
+            // Update metrics
+            const benefits = document.getElementById('benefits-distributed');
+            let benefitsValue = parseFloat(benefits.textContent.replace('$', '').replace('M', ''));
+            benefits.textContent = '$' + (benefitsValue + 0.1).toFixed(1) + 'M';
+        }
+        
+        function optimizePlan() {
+            document.getElementById('optimization-result').style.display = 'block';
+        }
+        
+        function findSkillsPath() {
+            document.getElementById('skills-pathway').style.display = 'block';
+            
+            // Update metrics
+            const skills = document.getElementById('skills-trained');
+            let skillsValue = parseInt(skills.textContent.replace(',', ''));
+            skills.textContent = (skillsValue + 5).toLocaleString();
+        }
+        
+        function monitorEnvironment() {
+            document.getElementById('environment-status').style.display = 'block';
+            
+            // Update metrics
+            const projects = document.getElementById('environmental-projects');
+            let projectsValue = parseInt(projects.textContent);
+            projects.textContent = projectsValue + 1;
+        }
+        
+        function listProduct() {
+            document.getElementById('marketplace-status').style.display = 'block';
+            
+            // Update metrics
+            const economic = document.getElementById('economic-impact');
+            let economicValue = parseFloat(economic.textContent.replace('$', '').replace('M', ''));
+            economic.textContent = '$' + (economicValue + 0.2).toFixed(1) + 'M';
+        }
+        
+        function viewCommunityFund() {
+            document.getElementById('fund-status').style.display = 'block';
+        }
+        
+        // Simulate real-time transaction updates
+        setInterval(() => {
+            const transactions = [
+                "Cobalt from DRC registered • $1.8M value • 12% to community fund",
+                "Solar equipment training completed • 24 graduates • 92% employment rate",
+                "Water quality monitoring initiated • All parameters within safe limits",
+                "Zambian honey listed on marketplace • 100+ international orders",
+                "Community fund disbursement • $45,000 for school infrastructure",
+                "AI optimization completed • 17% increase in local procurement"
+            ];
+            
+            const randomTransaction = transactions[Math.floor(Math.random() * transactions.length)];
+            const transactionElement = document.createElement('div');
+            transactionElement.className = 'transaction-item';
+            transactionElement.innerHTML = `<span class="status-indicator status-live"></span> <strong>${randomTransaction.split(' • ')[0]}</strong> • ${randomTransaction.split(' • ').slice(1).join(' • ')}`;
+            
+            const liveTransactions = document.getElementById('live-transactions');
+            liveTransactions.insertBefore(transactionElement, liveTransactions.firstChild);
+            
+            // Limit to 5 visible transactions
+            if (liveTransactions.children.length > 5) {
+                liveTransactions.removeChild(liveTransactions.lastChild);
+            }
+        }, 8000);
+    </script>
+</body>
+</html>
